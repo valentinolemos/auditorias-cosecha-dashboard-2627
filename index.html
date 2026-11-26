@@ -102,13 +102,6 @@ function cargarIframe(){
   document.getElementById('marco').src = tabActivo + '?vista=' + vistaActual;
 }
 
-function elegirVista(vista, btn){
-  vistaActual = vista;
-  document.querySelectorAll('.vista-btn').forEach(b => b.classList.remove('activa'));
-  btn.classList.add('activa');
-  cargarIframe();
-}
-
 function armarSelectorVista(usuario){
   const cont = document.getElementById('vistaSelector');
   cont.innerHTML = '';
@@ -119,17 +112,13 @@ function armarSelectorVista(usuario){
     cont.appendChild(span);
     return;
   }
-  const opciones = [
-    { vista: 'unidad', label: 'Mi unidad' },
-    { vista: 'mia', label: 'Mi tablero' },
-  ];
-  opciones.forEach((o, i) => {
-    const b = document.createElement('button');
-    b.className = 'vista-btn' + (o.vista === vistaActual ? ' activa' : '');
-    b.textContent = o.label;
-    b.onclick = () => elegirVista(o.vista, b);
-    cont.appendChild(b);
-  });
+  // El auditor no elige nada: siempre ve solo sus propias auditorias.
+  // Antes se le daba a elegir "Mi unidad" (veia tambien las de sus
+  // companeros), pero eso quedo descartado como decision de producto.
+  vistaActual = 'mia';
+  const span = document.createElement('span');
+  span.textContent = 'Mis auditorías';
+  cont.appendChild(span);
 }
 
 async function arrancar(){

@@ -231,6 +231,9 @@
   .modal-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; font-size:13px;}
   .modal-grid div span.k{display:block; font-size:10.5px; text-transform:uppercase; color:var(--text-soft); font-weight:700; letter-spacing:.3px;}
   .modal-grid div span.v{font-weight:600;}
+  .modal-obs{margin-top:14px; padding-top:14px; border-top:1px solid var(--border);}
+  .modal-obs span.k{display:block; font-size:10.5px; text-transform:uppercase; color:var(--text-soft); font-weight:700; letter-spacing:.3px; margin-bottom:4px;}
+  .modal-obs p{font-size:13px; margin:0; white-space:pre-wrap;}
   .modal-close{position:sticky; float:right; top:0; background:none; border:none; font-size:20px; cursor:pointer; color:var(--text-soft);}
   footer.note{text-align:center; color:var(--text-soft); font-size:11.5px; padding:20px 0 10px; line-height:1.7;}
 </style>
@@ -551,6 +554,7 @@
     <h3 id="modalTitle"></h3>
     <div class="modal-sub" id="modalSub"></div>
     <div class="modal-grid" id="modalGrid"></div>
+    <div class="modal-obs" id="modalObs" style="display:none"></div>
   </div>
 </div>
 
@@ -596,6 +600,7 @@ function mapSupabaseRow(r){
     tolerancia: r.tolerancia,
     perdida_inicial: r.perdida_inicial,
     perdida_final: r.perdida_final,
+    observaciones: r.observaciones || '',
     auditor: (auditorRel && auditorRel.nombre) || '',
     unidad_negocio: (unidadRel && unidadRel.nombre) || '',
   };
@@ -1765,6 +1770,13 @@ function openModal(id){
   document.getElementById('modalGrid').innerHTML = fields.map(([k,v])=>`
     <div><span class="k">${k}</span><span class="v">${v===null||v===undefined?'—':v}</span></div>
   `).join('');
+  const modalObs = document.getElementById('modalObs');
+  if (d.observaciones) {
+    modalObs.innerHTML = `<span class="k">Observaciones</span><p>${d.observaciones}</p>`;
+    modalObs.style.display = 'block';
+  } else {
+    modalObs.style.display = 'none';
+  }
   document.getElementById('modalBg').classList.add('show');
 }
 document.getElementById('modalClose').addEventListener('click', ()=> document.getElementById('modalBg').classList.remove('show'));
