@@ -656,6 +656,8 @@ function buildRecord(row,i){
     diferencia: dif, kg_recuperados: kg,
     resultado,
     auditor: _up(row.auditor), unidad_negocio: _up(row.unidad_negocio),
+    observaciones: row.observaciones || '',
+    diagnostico: row.diagnostico || '',
   };
 }
 function buildAll(rows){ return rows.map(buildRecord).filter(r=>r.fecha); }
