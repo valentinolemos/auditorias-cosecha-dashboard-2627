@@ -601,6 +601,7 @@ function mapSupabaseRow(r){
     perdida_inicial: r.perdida_inicial,
     perdida_final: r.perdida_final,
     observaciones: r.observaciones || '',
+    diagnostico: r.diagnostico || '',
     auditor: (auditorRel && auditorRel.nombre) || '',
     unidad_negocio: (unidadRel && unidadRel.nombre) || '',
   };
@@ -1770,9 +1771,13 @@ function openModal(id){
   document.getElementById('modalGrid').innerHTML = fields.map(([k,v])=>`
     <div><span class="k">${k}</span><span class="v">${v===null||v===undefined?'—':v}</span></div>
   `).join('');
+  const obsPartes = [
+    d.diagnostico ? `<span class="k">Diagnóstico</span><p>${d.diagnostico}</p>` : '',
+    d.observaciones ? `<span class="k">Observaciones</span><p>${d.observaciones}</p>` : '',
+  ].filter(Boolean);
   const modalObs = document.getElementById('modalObs');
-  if (d.observaciones) {
-    modalObs.innerHTML = `<span class="k">Observaciones</span><p>${d.observaciones}</p>`;
+  if (obsPartes.length) {
+    modalObs.innerHTML = obsPartes.join('');
     modalObs.style.display = 'block';
   } else {
     modalObs.style.display = 'none';
