@@ -50,6 +50,15 @@
     font-size:15px; cursor:pointer;
   }
   .cargando{min-height:100vh; display:flex; align-items:center; justify-content:center; color:var(--text-soft);}
+
+  /* Watermark: solo en este shell, nunca en cosecha.html/siembra.html/fertilizacion.html
+     (se cargan acá adentro por iframe; duplicaría la marca si también la llevaran). */
+  .watermark{
+    position:fixed; left:0; right:0; bottom:0;
+    text-align:center; font-size:11px; color:var(--text-soft); opacity:.55;
+    padding:4px 0 max(6px, env(safe-area-inset-bottom));
+    pointer-events:none; user-select:none; z-index:50;
+  }
 </style>
 </head>
 <body>
@@ -142,6 +151,8 @@ async function arrancar(){
 }
 arrancar();
 </script>
+
+<div class="watermark">by Valentino Lemos</div>
 
 </body>
 </html>
